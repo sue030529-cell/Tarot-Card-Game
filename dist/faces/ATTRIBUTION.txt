@@ -1,0 +1,5 @@
+Rider–Waite–Smith Tarot, first issued in 1909.
+Illustrations by Pamela Colman Smith, conceived with Arthur Edward Waite.
+Source scans: http://data.totl.net/tarot-rwcs-images/
+Via https://github.com/metabismuth/tarot-json/tree/e6414a098acc87831a8953bca7576b033b2fda54/cards
+The source collection identifies the historical artwork as public domain in the United States. Local numbers map 0–21 to majors and 22–77 to Wands, Cups, Swords and Pentacles, Ace through King. The scans for 6, 15, 17, 19, 20 and 21 are omitted.
