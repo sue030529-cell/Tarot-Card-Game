@@ -205,6 +205,34 @@ async function finish(){
  if(epoch!==token)return
  const readingSession=session
  display(result)
+ const box=document.createElement('section')
+ box.id='deep'
+ box.innerHTML='<details open><summary>✧　AI 深度解读</summary><p>点击生成会将问题和三张牌发送给 Groq，请避免填写个人隐私。摄像头画面不会上传。</p><button id="generate">生成 AI 解读</button><div role="status"></div></details>'
+ el.querySelector('article').before(box)
+ const btn=box.querySelector('button'),msg=box.querySelector('[role=status]')
+ let ai
+ btn.onclick=async()=>{
+  if(!ai){
+   btn.disabled=true
+   box.setAttribute('aria-busy','true')
+   msg.textContent='正在结合你的问题解读三张牌…'
+   try{
+    const response=await fetch('https://tarot-card-game-steel.vercel.app/api/tarot',{
+     method:'POST',headers:{'Content-Type':'application/json'},signal:AbortSignal.timeout(35000),
+     body:JSON.stringify({question:readingSession.question,cards:readingSession.results.map(c=>c.name+(c.reversed?'逆位':'正位'))})})
+    if(response.status===429){msg.textContent='请求较多，请稍后再试。';return}
+    if(!response.ok)throw Error()
+    const {parts}=await response.json()
+    if(epoch!==token)return
+    ai={source:'AI 深度解读 · Groq',parts}
+   }catch{msg.textContent='暂时无法生成，已保留基础解读。请稍后重试。';return}
+   finally{btn.disabled=false;box.removeAttribute('aria-busy')}
+  }
+  const showAI=readingSession.reading!==ai
+  display(showAI?ai:result)
+  msg.textContent=''
+  btn.textContent=showAI?'查看基础解读':'查看 AI 解读'
+ }
 
  function display(result){
  readingSession.reading=result
