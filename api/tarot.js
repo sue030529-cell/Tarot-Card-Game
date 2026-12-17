@@ -53,7 +53,9 @@ export default async function handler(req,res){
   if(Buffer.byteLength(typeof body==='string'?body:JSON.stringify(body))>4096)return reply(413,{error:'size'})
   input=parse(typeof body==='string'?JSON.parse(body):body)
  }catch{return reply(400,{error:'input'})}
- const key=process.env.DEEPSEEK_API_KEY?.trim(),model=process.env.DEEPSEEK_MODEL||'deepseek-v4-pro'
+ const override=process.env.G11?.trim()
+ if(override && !/^sk-[A-Za-z0-9_-]+$/.test(override))return reply(503,{error:'config'})
+ const key=override||process.env.DEEPSEEK_API_KEY?.trim(),model=process.env.DEEPSEEK_MODEL||'deepseek-v4-pro'
  if(!key||!['deepseek-v4-pro','deepseek-flash'].includes(model))return reply(503,{error:'config'})
  const ip=process.env.VERCEL?req.headers['x-forwarded-for']?.split(',')[0]:req.socket?.remoteAddress
  if(!allow(ip||'unknown'))return reply(429,{error:'rate'})
@@ -63,7 +65,7 @@ export default async function handler(req,res){
    headers:{Authorization:'Bearer '+key,'Content-Type':'application/json'},
    body:JSON.stringify({model,thinking:{type:'disabled'},max_tokens:1600,response_format:{type:'json_object'},messages:[{role:'system',content:prompt},{role:'user',content:JSON.stringify(input)}]})
   })
-  console.info('tarot',id,model,response.status)
+  console.info('tarot',id,model,response.status,override?'G11':'default')
   if(!response.ok){
    if(response.status===429)return reply(429,{error:'rate'})
    return reply(502,{error:({401:'auth',403:'auth',402:'balance'})[response.status]||'provider'})

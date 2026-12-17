@@ -13,6 +13,7 @@ const post=(changes={},ip='test')=>http(url,{method:'POST',headers:{'content-typ
 const fields=['overallEnergy','past','present','future','finalAdvice']
 process.env.VERCEL='1'
 process.env.DEEPSEEK_MODEL='deepseek-v4-pro'
+delete process.env.G11
 delete process.env.DEEPSEEK_API_KEY
 try{
  assert.equal((await post()).status,503)
@@ -20,8 +21,12 @@ try{
  for(const changes of [{question:' '},{question:'字'.repeat(201)},{cards:cards.slice(1)},{cards:[cards[0],cards[0],cards[2]]},{cards:cards.toReversed()},{cards:cards.map(c=>({...c,reversed:1}))}])assert.equal((await post(changes)).status,400)
  assert.equal((await post({question:'字'.repeat(2000)})).status,413)
  process.env.DEEPSEEK_API_KEY='unit-test-only'
+ process.env.G11='invalid-format'
+ assert.equal((await post()).status,503)
+ process.env.G11='sk-unit-test'
  let mode=200
  globalThis.fetch=async(endpoint,opts)=>{
+  assert.equal(opts.headers.Authorization,'Bearer sk-unit-test')
   assert.equal(endpoint,'https://api.deepseek.com/chat/completions')
   const input=JSON.parse(JSON.parse(opts.body).messages[1].content)
   assert.equal(input.cards[1].meaning,deck[1].down)
