@@ -1,4 +1,3 @@
-import {enhance,release} from './tarotApi.js?v=6'
 import {$,dust,makeCards,burst,move,orbit} from './scene.js'
 import {tracker} from './hands.js?v=6'
 import {cue,enable,volume} from './sound.js'
@@ -30,26 +29,20 @@ function next(s){
  $('panel').animate([{opacity:0},{opacity:1}],{duration:650})
  if(s==='home'||s==='reading'){
   hand=false;camera.stop();$('cursor').hidden=true;status(s==='home'?'轻触或点击即可开始 · 手势模式需授权摄像头':'')
-  if(s==='home'){release();session=null;$('reading').replaceChildren();$('cards').replaceChildren();cards=[]}
+  if(s==='home'){session=null;$('reading').replaceChildren();$('cards').replaceChildren();cards=[]}
   else finish()
   return
  }
  if(s==='question'){
   session=fresh();cards=makeCards();started=0;pulse=-9999
   $('panel').innerHTML='<small>Ⅰ　·　INTENTION</small><h2>此刻，你最想知道什么？</h2><p>静下心来，想一想那个一直萦绕在你心中的问题。</p><div class="chips"></div><form><textarea required maxlength="200" placeholder="写下你的问题…" aria-label="你的问题"></textarea><button class="primary">开始占卜</button></form>'
-  {
-   const consent=document.createElement('label')
-   consent.className='cloud-choice'
-   consent.innerHTML='<input type="checkbox" id="cloud"> 抽牌后自动将问题和三张牌发送给 DeepSeek 解读。请勿填写隐私信息。'
-   $('panel').querySelector('form button').before(consent)
-  }
   const prompts=['我该如何表达自己的感受？','下一步怎样探索适合我的方向？','我想改变一个习惯，该从哪里开始？','面对两种选择，我最在意什么？','最近有什么值得我多留意？']
   categories.forEach((c,i)=>{
    const b=document.createElement('button');b.textContent=c
    b.onclick=()=>{document.querySelectorAll('.chips button').forEach(el=>el.classList.toggle('on',el===b));session.category=c;let q=document.querySelector('textarea');q.placeholder=prompts[i];q.required=false}
    document.querySelector('.chips').append(b)
   })
-  document.querySelector('form').onsubmit=e=>{e.preventDefault();let q=document.querySelector('textarea');if(!q.value.trim()&&!session.category)return q.focus();session.cloud=!!$('cloud')?.checked;session.question=q.value.trim()||q.placeholder;session.category||=categories[4];next('shuffle')}
+  document.querySelector('form').onsubmit=e=>{e.preventDefault();let q=document.querySelector('textarea');if(!q.value.trim()&&!session.category)return q.focus();session.question=q.value.trim()||q.placeholder;session.category||=categories[4];next('shuffle')}
   return
  }
  const info={
@@ -73,7 +66,7 @@ function next(s){
 $('reset').onclick=()=>next('home')
 $('begin').onclick=()=>{next('question');switchCam()}
 $('manual').onclick=()=>{next('question');status('手动模式 · 可随时开启摄像头')}
-addEventListener('pagehide',()=>{release();if(hand)switchCam();if(activeSound)$('sound').click()})
+addEventListener('pagehide',()=>{if(hand)switchCam();if(activeSound)$('sound').click()})
 function shuffle(d){
  if(state!=='shuffle'||locked)return
  const now=performance.now();if(now-pulse<300)return
@@ -212,7 +205,7 @@ async function finish(){
  if(epoch!==token)return
  const readingSession=session
  display(result)
- enhance(el,readingSession,display)
+
  function display(result){
  readingSession.reading=result
  const article=el.querySelector('article')

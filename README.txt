@@ -8,4 +8,4 @@ MYSTIC · 星夜塔罗
 牌库：78 张，开场 24 个背面，切牌后 12 个可选位置。使用浏览器加密随机数洗牌，按所选堆中位置无放回抽取。72 张历史扫描图见 faces/ATTRIBUTION.txt，另六张采用原创符号牌面。
 解读：默认离线生成。dist/tarot.js 的 read(session,provider) 可接收异步函数，参数为 question、category、cards，返回五段字符串数组。调用点在 dist/app.js 的 finish。接入前应说明数据发送范围并取得同意，密钥仅放在服务器。没有远程服务时使用本地解读。仅供娱乐和反思。
 MediaPipe Tasks Vision 0.10.22-rc.20250304，运行库及模型保存在 dist/vendor，许可证随附。
-云端解读使用 DeepSeek，不下载语言模型。
+解读仅使用本地牌库，不调用付费服务。

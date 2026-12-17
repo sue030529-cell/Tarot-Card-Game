@@ -1,10 +1,9 @@
-<!doctype html><html lang="zh-CN"><head><base href="./dist/"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>MYSTIC · 星夜塔罗</title><link rel="stylesheet" href="style.css?v=6">
-<link rel="modulepreload" href="app.js?v=6">
+<!doctype html><html lang="zh-CN"><head><base href="./dist/"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>MYSTIC · 星夜塔罗</title><link rel="stylesheet" href="style.css?v=7">
+<link rel="modulepreload" href="app.js?v=7">
 <link rel="modulepreload" href="scene.js">
-<link rel="modulepreload" href="hands.js?v=6">
+<link rel="modulepreload" href="hands.js?v=7">
 <link rel="modulepreload" href="sound.js">
 <link rel="modulepreload" href="tarot.js">
-<link rel="modulepreload" href="tarotApi.js?v=6">
 <link rel="preload" as="image" href="back.svg">
 </head>
 <body data-step="home">
@@ -22,7 +21,7 @@
 <div id="status" role="status">轻触或点击即可开始 · 手势模式需授权摄像头</div>
 <section id="reading" hidden></section>
 <script type="module">
-try { await import('./app.js?v=6') }
+try { await import('./app.js?v=7') }
 catch {
   const home=document.getElementById('home')
   home.querySelectorAll('button').forEach(button=>button.hidden=true)
