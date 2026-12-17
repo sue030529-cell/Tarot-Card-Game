@@ -1,8 +1,6 @@
-import {staticSite,enhance,release as cancelCloud} from './tarotApi.js'
-import {enhance as localModel,release as cancelLocal} from './oracle.js?v=5'
-function release(){cancelCloud();cancelLocal()}
+import {enhance,release} from './tarotApi.js?v=6'
 import {$,dust,makeCards,burst,move,orbit} from './scene.js'
-import {tracker} from './hands.js'
+import {tracker} from './hands.js?v=6'
 import {cue,enable,volume} from './sound.js'
 import {fresh,mix,draw,read,deck,face} from './tarot.js'
 let state='home',cards=[],session,epoch=0,since=0,hand=false,activeSound=false,hot=-1,started=0,pulse=-9999,dir=1,grab=null,locked=false,cool=0,hold=0,lastX=0,lastT=0
@@ -31,7 +29,7 @@ function next(s){
  $('tools').replaceChildren();$('panel').replaceChildren();$('slots').replaceChildren()
  $('panel').animate([{opacity:0},{opacity:1}],{duration:650})
  if(s==='home'||s==='reading'){
-  hand=false;camera.stop();$('cursor').hidden=true;status(s==='home'?'摄像头需授权 · 画面仅在本机处理':'')
+  hand=false;camera.stop();$('cursor').hidden=true;status(s==='home'?'轻触或点击即可开始 · 手势模式需授权摄像头':'')
   if(s==='home'){release();session=null;$('reading').replaceChildren();$('cards').replaceChildren();cards=[]}
   else finish()
   return
@@ -39,7 +37,7 @@ function next(s){
  if(s==='question'){
   session=fresh();cards=makeCards();started=0;pulse=-9999
   $('panel').innerHTML='<small>Ⅰ　·　INTENTION</small><h2>此刻，你最想知道什么？</h2><p>静下心来，想一想那个一直萦绕在你心中的问题。</p><div class="chips"></div><form><textarea required maxlength="200" placeholder="写下你的问题…" aria-label="你的问题"></textarea><button class="primary">开始占卜</button></form>'
-  if(!staticSite){
+  {
    const consent=document.createElement('label')
    consent.className='cloud-choice'
    consent.innerHTML='<input type="checkbox" id="cloud"> 抽牌后自动将问题和三张牌发送给 DeepSeek 解读。请勿填写隐私信息。'
@@ -214,8 +212,7 @@ async function finish(){
  if(epoch!==token)return
  const readingSession=session
  display(result)
- const present=staticSite?localModel:enhance
- present(el,readingSession,display)
+ enhance(el,readingSession,display)
  function display(result){
  readingSession.reading=result
  const article=el.querySelector('article')

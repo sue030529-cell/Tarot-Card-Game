@@ -11,7 +11,7 @@ export function tracker(video,send,notice){
     if(id!==version){source.getTracks().forEach(t=>t.stop());return}
     stream=source;video.srcObject=source;await video.play()
     if(id!==version)return
-    document.body.classList.add('live');notice('正在本机加载手势模型…')
+    document.body.classList.add('live');notice('正在开启手势识别…')
     source.getVideoTracks()[0].onended=()=>{if(id===version){stop();notice('摄像头已断开 · 可继续手动操作',true)}}
     const {FilesetResolver,HandLandmarker}=await import('./vendor/vision_bundle.mjs')
     const core=await FilesetResolver.forVisionTasks('./vendor/wasm')
@@ -44,7 +44,7 @@ export function tracker(video,send,notice){
      held=pinch;prior=pos
     }
     raf=requestAnimationFrame(loop)
-   }catch(e){if(id===version){stop();notice(e.name==='NotAllowedError'?'未授权摄像头 · 可用触屏、鼠标或键盘':'摄像头或模型不可用 · 已切换手动操作',true)}}
+   }catch(e){if(id===version){stop();notice(e.name==='NotAllowedError'?'未授权摄像头 · 可用触屏、鼠标或键盘':'手势识别不可用 · 已切换手动操作',true)}}
  }
  return {start,stop}
 }

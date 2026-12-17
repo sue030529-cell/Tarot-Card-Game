@@ -5,12 +5,12 @@ const messages={
  rate:'请求较多，请一分钟后再试。',timeout:'等待解读超时，请稍后重试。',
  input:'问题或牌阵格式无效。',size:'问题太长。',invalid:'这次解读不完整，请重试。'
 }
-export const staticSite=location.hostname.endsWith('.github.io')
+const endpoint=['sue030529-cell.github.io','mystic-tarot-garden.ovoiddingo128.chatgpt.site'].includes(location.hostname)?'https://tarot-card-game-steel.vercel.app/api/tarot':'/api/tarot'
 let active
 export function release(){active?.abort();active=null}
 async function requestReading(s,signal){
  const cards=s.results.map(({name,reversed},i)=>({name,reversed,position:['过去','现在','未来'][i]}))
- const response=await fetch('/api/tarot',{method:'POST',headers:{'Content-Type':'application/json'},
+ const response=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},
   body:JSON.stringify({question:s.question,cards}),signal,redirect:'error'})
  const data=await response.json()
  if(!response.ok)throw new Error(messages[data.error]||'云端暂时无法连接。')

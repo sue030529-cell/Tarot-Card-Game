@@ -29,9 +29,18 @@ export default async function handler(req,res){
   res.writeHead(status,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','X-Request-Id':id,...(status===429?{'Retry-After':'60'}:{})})
   res.end(JSON.stringify({...data,requestId:id}))
  }
+ const origin=req.headers.origin
+ if(origin && origin!=='https://'+req.headers.host && (process.env.VERCEL||origin!=='http://'+req.headers.host)){
+  if(!['https://sue030529-cell.github.io','https://mystic-tarot-garden.ovoiddingo128.chatgpt.site'].includes(origin))return reply(403,{error:'origin'})
+  res.setHeader('Access-Control-Allow-Origin',origin)
+  res.setHeader('Vary','Origin')
+  res.setHeader('Access-Control-Allow-Methods','POST')
+  res.setHeader('Access-Control-Allow-Headers','Content-Type')
+ }
+ if(req.method==='OPTIONS'){res.writeHead(204);return res.end()}
  if(req.method!=='POST')return reply(405,{error:'method'})
  if(req.headers['content-type']?.split(';')[0]!=='application/json')return reply(415,{error:'format'})
- if(req.headers.origin && !['https://'+req.headers.host,...(!process.env.VERCEL?['http://'+req.headers.host]:[])].includes(req.headers.origin))return reply(403,{error:'origin'})
+
  if(Number(req.headers['content-length'])>4096)return reply(413,{error:'size'})
  let input
  try{
