@@ -12,3 +12,15 @@
 - 可选的本机 AI 模式需要 WebGPU，首次下载模型约 1 GB。基础解读无需模型。
 - `cloud/` 是未启用的实验接口，静态网页不会调用它。请勿将密钥提交到仓库。
 - 操作说明见 [README.txt](README.txt)，牌面来源见 [署名文件](dist/faces/ATTRIBUTION.txt)。
+
+## DeepSeek 云端解读
+
+在 Node.js 22.9+ 或 24 下运行，无需安装依赖。复制 .env.example 为 .env.local，仅在本机填写 DEEPSEEK_API_KEY。DEEPSEEK_MODEL 默认使用 deepseek-v4-pro，测试可选 deepseek-flash。不要提交密钥。
+
+运行 `node --env-file-if-exists=.env.local serve.mjs`，打开 http://127.0.0.1:4347/ 。运行 `node test.mjs` 和 `node api-test.mjs` 检查牌组和 HTTP 接口。接口测试使用模拟上游，不消耗额度。
+
+Vercel 导入本仓库，根目录保持仓库根，框架选择 Other，输出 dist，无构建步骤。Settings → Environment Variables 添加上述变量，生产密钥标为 Sensitive，保存后重新部署。GitHub Pages 只运行静态版本，继续提供本地解读与可选 WebGPU 模型。
+
+在本地或 Vercel 的问题页勾选云端解读后，第三张翻开时仅提交问题、三张牌名、位置和方向。也可以在结果页单次授权。浏览器 Network 检查 POST /api/tarot 返回 200、五段解读、model、provider、requestId。将 requestId 与 Vercel Logs 中 tarot 对应记录和 DeepSeek 用量核对。取消等待不保证撤销已经发出的计费请求。
+
+请求体最多 4096 字节，问题最多 200 个 UTF-16 代码单元。每个函数实例按 IP 每分钟最多 5 次有效请求，实例回收或横向扩展会重置计数。公开运营前建议在 Vercel Firewall 加入站点级限流并监控供应商额度。

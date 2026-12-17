@@ -1,10 +1,10 @@
-<!doctype html><html lang="zh-CN"><head><base href="./dist/"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>MYSTIC · 星夜塔罗</title><link rel="stylesheet" href="style.css?v=3">
-<link rel="modulepreload" href="app.js?v=3">
+<!doctype html><html lang="zh-CN"><head><base href="./dist/"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>MYSTIC · 星夜塔罗</title><link rel="stylesheet" href="style.css?v=5">
+<link rel="modulepreload" href="app.js?v=5">
 <link rel="modulepreload" href="scene.js">
 <link rel="modulepreload" href="hands.js">
 <link rel="modulepreload" href="sound.js">
 <link rel="modulepreload" href="tarot.js">
-<link rel="modulepreload" href="oracle.js?v=3">
+<link rel="modulepreload" href="oracle.js?v=5">
 <link rel="preload" as="image" href="back.svg">
 </head>
 <body data-step="home">
@@ -15,14 +15,14 @@
 <g stroke="currentColor" fill="none" stroke-width=".6"><circle r="79"/><circle r="88" stroke-dasharray="1 4"/><circle r="91"/><ellipse rx="144" ry="38" transform="rotate(-19)"/><path d="M0 -108V-75M0 75V108M-110 0H-65M65 0H110"/></g><circle r="62" fill="url(#gold)" mask="url(#phase)"/><path fill="#fff1c7" d="M15 -42 Q17 -7 44 -6 Q17 -4 15 30 Q12 -4 -13 -6 Q12 -8 15 -42 M-4 -97L0 -104L4 -97L0 -90Z"/><g fill="#f6cf88"><circle cx="111" cy="-58" r="4"/><circle cx="-103" cy="57" r="3"/><circle cy="92" r="3"/></g></svg>
 <h1>MYSTIC</h1><h2>探索未知，聆听内心的声音。</h2><p>每一张牌，都是一次与内心的对话。</p>
 <button class="primary" id="begin">开启你的塔罗之旅<small>BEGIN YOUR READING</small></button>
-<button id="manual">✧ AI 深度解读 · 手动抽牌</button>
+<button id="manual">✧ 手动抽牌 · 鼠标或触屏</button>
 </main>
 <div id="stage" hidden><div id="cards"></div><div id="slots"></div></div>
 <section id="panel" hidden></section><footer hidden id="tools"></footer><div id="cursor" hidden></div>
 <div id="status" role="status">摄像头需授权 · 画面仅在本机处理</div>
 <section id="reading" hidden></section>
 <script type="module">
-try { await import('./app.js?v=3') }
+try { await import('./app.js?v=5') }
 catch {
   const home=document.getElementById('home')
   home.querySelectorAll('button').forEach(button=>button.hidden=true)

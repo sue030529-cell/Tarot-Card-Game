@@ -44,3 +44,12 @@ textarea{background:#07071988;border:1px solid var(--line);resize:none;width:100
 #home{overflow-y:auto}
 #deep summary{font-size:19px;color:#ffdfa6}
 #deep #generate{background:#f1d29d;color:#15142a;border-radius:3px}
+.reading-source{display:block;text-align:center;margin:22px auto 0;color:#f6d297;letter-spacing:.08em}
+#reading article section{animation:revealReading .5s ease-out calc(var(--order)*.14s) backwards}
+@keyframes revealReading{from{opacity:0;transform:translateY(8px)}}
+#deep[aria-busy=true] [role=status]::before{content:'✧';display:inline-block;margin-right:10px;color:var(--gold);animation:readingSpin 2s linear infinite}
+@keyframes readingSpin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){#reading article section,#deep[aria-busy=true] [role=status]::before{animation:none}}
+.cloud-choice{display:block;margin:0 auto 18px;max-width:480px;text-align:left;line-height:1.65;font-size:13px;color:#e3d9cb;cursor:pointer}
+.cloud-choice input{accent-color:#e7c891;width:16px;height:16px;vertical-align:middle}
+#deep button{margin:4px;max-width:95%;white-space:normal}

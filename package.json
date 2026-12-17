@@ -1,0 +1,1 @@
+{"name":"mystic-tarot","private":true,"type":"module","engines":{"node":">=22"},"scripts":{"start":"node --env-file-if-exists=.env.local serve.mjs","test":"node test.mjs && node api-test.mjs"}}

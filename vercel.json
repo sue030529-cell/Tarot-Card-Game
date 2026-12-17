@@ -1,0 +1,6 @@
+{
+  "framework": null,
+  "buildCommand": null,
+  "outputDirectory": "dist",
+  "functions": {"api/tarot.js": {"maxDuration": 60}}
+}

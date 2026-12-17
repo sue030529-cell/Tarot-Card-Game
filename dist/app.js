@@ -1,4 +1,6 @@
-import {enhance,release} from './oracle.js?v=3'
+import {staticSite,enhance,release as cancelCloud} from './tarotApi.js'
+import {enhance as localModel,release as cancelLocal} from './oracle.js?v=5'
+function release(){cancelCloud();cancelLocal()}
 import {$,dust,makeCards,burst,move,orbit} from './scene.js'
 import {tracker} from './hands.js'
 import {cue,enable,volume} from './sound.js'
@@ -37,13 +39,19 @@ function next(s){
  if(s==='question'){
   session=fresh();cards=makeCards();started=0;pulse=-9999
   $('panel').innerHTML='<small>Ⅰ　·　INTENTION</small><h2>此刻，你最想知道什么？</h2><p>静下心来，想一想那个一直萦绕在你心中的问题。</p><div class="chips"></div><form><textarea required maxlength="200" placeholder="写下你的问题…" aria-label="你的问题"></textarea><button class="primary">开始占卜</button></form>'
+  if(!staticSite){
+   const consent=document.createElement('label')
+   consent.className='cloud-choice'
+   consent.innerHTML='<input type="checkbox" id="cloud"> 抽牌后自动将问题和三张牌发送给 DeepSeek 解读。请勿填写隐私信息。'
+   $('panel').querySelector('form button').before(consent)
+  }
   const prompts=['我该如何表达自己的感受？','下一步怎样探索适合我的方向？','我想改变一个习惯，该从哪里开始？','面对两种选择，我最在意什么？','最近有什么值得我多留意？']
   categories.forEach((c,i)=>{
    const b=document.createElement('button');b.textContent=c
    b.onclick=()=>{document.querySelectorAll('.chips button').forEach(el=>el.classList.toggle('on',el===b));session.category=c;let q=document.querySelector('textarea');q.placeholder=prompts[i];q.required=false}
    document.querySelector('.chips').append(b)
   })
-  document.querySelector('form').onsubmit=e=>{e.preventDefault();let q=document.querySelector('textarea');if(!q.value.trim()&&!session.category)return q.focus();session.question=q.value.trim()||q.placeholder;session.category||=categories[4];next('shuffle')}
+  document.querySelector('form').onsubmit=e=>{e.preventDefault();let q=document.querySelector('textarea');if(!q.value.trim()&&!session.category)return q.focus();session.cloud=!!$('cloud')?.checked;session.question=q.value.trim()||q.placeholder;session.category||=categories[4];next('shuffle')}
   return
  }
  const info={
@@ -66,7 +74,7 @@ function next(s){
 }
 $('reset').onclick=()=>next('home')
 $('begin').onclick=()=>{next('question');switchCam()}
-$('manual').onclick=()=>{next('question');status('AI 深度解读 · 抽完三张牌后可加载模型')}
+$('manual').onclick=()=>{next('question');status('手动模式 · 可随时开启摄像头')}
 addEventListener('pagehide',()=>{release();if(hand)switchCam();if(activeSound)$('sound').click()})
 function shuffle(d){
  if(state!=='shuffle'||locked)return
@@ -204,11 +212,22 @@ async function finish(){
  el.querySelector('.spread').append(fig)})
  let result=await read(session)
  if(epoch!==token)return
- display(result);enhance(el,session,display)
+ const readingSession=session
+ display(result)
+ const present=staticSite?localModel:enhance
+ present(el,readingSession,display)
  function display(result){
- session.reading=result;const article=el.querySelector('article');article.replaceChildren()
+ readingSession.reading=result
+ const article=el.querySelector('article')
+ const source=document.createElement('small')
+ source.className='reading-source'
+ source.textContent=result.source
+ article.replaceChildren(source)
  for(let [i,title] of ['整体能量',...labels,'最终建议'].entries()){
- let h=document.createElement('h3'),p=document.createElement('p');h.textContent=title;p.textContent=result.parts[i];article.append(h,p)}
- let note=document.createElement('small');note.textContent=result.source+' · 仅供娱乐与自我探索，未来并未写定。';article.append(note)
+ let h=document.createElement('h3'),p=document.createElement('p');h.textContent=title;p.textContent=result.parts[i];const section=document.createElement('section')
+ section.style.setProperty('--order',i)
+ section.append(h,p)
+ article.append(section)}
+ let note=document.createElement('small');note.textContent='仅供娱乐与自我探索，未来并未写定。';article.append(note)
 }
 }
