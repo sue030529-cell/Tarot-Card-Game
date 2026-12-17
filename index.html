@@ -1,4 +1,12 @@
-<!doctype html><html lang="zh-CN"><head><base href="./dist/"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>MYSTIC · 星夜塔罗</title><link rel="stylesheet" href="style.css?v=3"></head>
+<!doctype html><html lang="zh-CN"><head><base href="./dist/"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>MYSTIC · 星夜塔罗</title><link rel="stylesheet" href="style.css?v=3">
+<link rel="modulepreload" href="app.js?v=3">
+<link rel="modulepreload" href="scene.js">
+<link rel="modulepreload" href="hands.js">
+<link rel="modulepreload" href="sound.js">
+<link rel="modulepreload" href="tarot.js">
+<link rel="modulepreload" href="oracle.js?v=3">
+<link rel="preload" as="image" href="back.svg">
+</head>
 <body data-step="home">
 <video muted playsinline id="camera"></video><canvas id="sky"></canvas><canvas id="dust"></canvas>
 <header><button id="reset" aria-label="回到首页">✧ MYSTIC</button><div><button id="cam" hidden></button><button id="sound" aria-label="环境音">♫  静音</button><input type="range" min="0" max="100" value="35" id="volume" aria-label="音量"></div></header>
@@ -13,4 +21,15 @@
 <section id="panel" hidden></section><footer hidden id="tools"></footer><div id="cursor" hidden></div>
 <div id="status" role="status">摄像头需授权 · 画面仅在本机处理</div>
 <section id="reading" hidden></section>
-<script type="module" src="app.js?v=3"></script></body></html>
+<script type="module">
+try { await import('./app.js?v=3') }
+catch {
+  const home=document.getElementById('home')
+  home.querySelectorAll('button').forEach(button=>button.hidden=true)
+  const link=document.createElement('a')
+  link.href='./index.html'
+  link.style.color='#f6d297'
+  link.textContent='游戏资源加载失败，点击重新打开'
+  home.append(link)
+}
+</script></body></html>
